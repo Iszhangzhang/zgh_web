@@ -13,10 +13,9 @@ draft: false
 
 ```text
 src/content/
-├── tech/        → /tech/xxx/
 ├── projects/    → /projects/xxx/
-├── journal/     → /journal/xxx/
 ├── library/     → /library/xxx/
+├── journal/     → /journal/xxx/
 └── gallery/     → /gallery/xxx/
 ```
 

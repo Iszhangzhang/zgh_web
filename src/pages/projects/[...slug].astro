@@ -1,5 +1,5 @@
 ---
-import Base from "../../layouts/Base.astro";
+import Doc from "../../layouts/Doc.astro";
 import { getCollection, render } from "astro:content";
 import type { CollectionEntry } from "astro:content";
 
@@ -24,7 +24,7 @@ const fmt = (d: Date) =>
   ).padStart(2, "0")}`;
 ---
 
-<Base title={`${project.data.title} · 三分热度`} description={project.data.summary}>
+<Doc title={`${project.data.title} · 三分热度`} description={project.data.summary}>
   <a class="back" href="/projects/">← 返回项目</a>
 
   <article>
@@ -38,7 +38,10 @@ const fmt = (d: Date) =>
       project.data.demo && (
         <>
           <iframe
-            class="demo-frame"
+            class:list={[
+              "demo-frame",
+              project.data.demoShape === "tall" && "demo-tall",
+            ]}
             src={project.data.demo}
             title={`${project.data.title} demo`}
             loading="lazy"
@@ -57,4 +60,4 @@ const fmt = (d: Date) =>
       <Content />
     </div>
   </article>
-</Base>
+</Doc>

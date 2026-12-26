@@ -5,10 +5,9 @@ import { getCollection } from "astro:content";
 const byDate = (a: any, b: any) =>
   b.data.date.valueOf() - a.data.date.valueOf();
 
-const pub = async (name: "tech" | "projects" | "library" | "gallery" | "journal") =>
+const pub = async (name: "projects" | "library" | "gallery" | "journal") =>
   (await getCollection(name, ({ data }) => !data.draft)).sort(byDate);
 
-const tech = await pub("tech");
 const projects = await pub("projects");
 const library = await pub("library");
 const gallery = await pub("gallery");
@@ -31,30 +30,17 @@ const rows = (items: any[], base: string, limit = 4) =>
     kind: i.data.tags?.[0] ?? "",
   }));
 
-const sections = [
+const featured = projects[0];
+const restProjects = rows(projects.slice(1), "/projects/");
+
+const lists = [
   {
-    label: "技术文档",
-    href: "/tech/",
-    count: tech.length,
-    unit: "篇",
-    empty: "还没有",
-    html: rows(tech, "/tech/"),
-  },
-  {
-    label: "项目",
-    href: "/projects/",
-    count: projects.length,
-    unit: "个",
-    empty: "还没有",
-    html: rows(projects, "/projects/"),
-  },
-  {
-    label: "书库",
+    label: "知识库",
     href: "/library/",
     count: library.length,
     unit: "条",
     empty: "留空 —— 资料有版权顾虑",
-    html: rows(library, "/library/"),
+    html: rows(library, "/library/", 3),
   },
   {
     label: "图库",
@@ -62,7 +48,7 @@ const sections = [
     count: gallery.length,
     unit: "组",
     empty: "还没有",
-    html: rows(gallery, "/gallery/"),
+    html: rows(gallery, "/gallery/", 3),
   },
   {
     label: "手账",
@@ -70,9 +56,14 @@ const sections = [
     count: journal.length,
     unit: "篇",
     empty: "还没有",
-    html: rows(journal, "/journal/"),
+    html: rows(journal, "/journal/", 3),
   },
 ];
+
+const total = projects.length + library.length + gallery.length + journal.length;
+const latest = [projects[0], library[0], gallery[0], journal[0]]
+  .filter(Boolean)
+  .sort((a: any, b: any) => b.data.date.valueOf() - a.data.date.valueOf())[0];
 ---
 
 <Base title="三分热度">
@@ -83,15 +74,90 @@ const sections = [
     </div>
     <h1>三分热度</h1>
     <p class="tagline">做过的、想通的、读到的、拍下的。</p>
-    <p class="hero-meta">Unity 独立游戏／前端／agent</p>
+    <div class="hero-foot">
+      <p class="hero-meta">Unity 独立游戏／前端／agent</p>
+      {latest && (
+        <p class="hero-meta hero-updated">
+          {total} 条 / 最近 {fmt(latest.data.date)}
+        </p>
+      )}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div class="sec-title">
+        <span class="sec-index">01</span>
+        <h2>项目</h2>
+      </div>
+      <a class="more" href="/projects/">
+        {projects.length > 0 ? `${projects.length} 个 →` : "还空着 →"}
+      </a>
+    </div>
+
+    {
+      featured ? (
+        <a class="showcase" href={`/projects/${featured.id}/`}>
+          <div class="showcase-media">
+            {featured.data.cover ? (
+              <img
+                src={featured.data.cover}
+                alt={featured.data.title}
+                loading="lazy"
+              />
+            ) : (
+              <span class="showcase-fallback">
+                {featured.data.title.slice(0, 1)}
+              </span>
+            )}
+          </div>
+          <div class="showcase-body">
+            <div class="showcase-kicker">
+              {featured.data.tags.length > 0
+                ? featured.data.tags.join(" · ")
+                : "项目"}
+            </div>
+            <h3>{featured.data.title}</h3>
+            <p>{featured.data.summary}</p>
+            <span class="showcase-cta">看看 →</span>
+          </div>
+        </a>
+      ) : (
+        <a class="showcase showcase-blank" href="/projects/">
+          <div class="showcase-media">
+            <span class="showcase-fallback">空</span>
+          </div>
+          <div class="showcase-body">
+            <div class="showcase-kicker">项目</div>
+            <h3>位子留着</h3>
+            <p>第一个东西还在做，做完放这儿。</p>
+            <span class="showcase-cta">项目 →</span>
+          </div>
+        </a>
+      )
+    }
+
+    {
+      restProjects.length > 0 && (
+        <div class="updates" style="margin-top:20px">
+          {restProjects.map((r) => (
+            <a class="update-item" href={r.href}>
+              <span class="update-date">{r.date}</span>
+              <span class="update-title">{r.title}</span>
+              <span class="update-kind">{r.kind}</span>
+            </a>
+          ))}
+        </div>
+      )
+    }
   </section>
 
   {
-    sections.map((s, i) => (
+    lists.map((s, i) => (
       <section class="section">
         <div class="section-head">
           <div class="sec-title">
-            <span class="sec-index">{String(i + 1).padStart(2, "0")}</span>
+            <span class="sec-index">{String(i + 2).padStart(2, "0")}</span>
             <h2>{s.label}</h2>
           </div>
           <a class="more" href={s.href}>

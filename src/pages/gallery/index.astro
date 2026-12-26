@@ -1,5 +1,5 @@
 ---
-import Base from "../../layouts/Base.astro";
+import Doc from "../../layouts/Doc.astro";
 import { getCollection } from "astro:content";
 
 const items = (await getCollection("gallery", ({ data }) => !data.draft)).sort(
@@ -7,7 +7,7 @@ const items = (await getCollection("gallery", ({ data }) => !data.draft)).sort(
 );
 ---
 
-<Base title="图库 · 三分热度" description="存一些图" wide>
+<Doc title="图库 · 三分热度" description="存一些图" wide>
   <h1>图库</h1>
   <p class="lead">照片、插画、随手生成的图。</p>
 
@@ -38,4 +38,4 @@ const items = (await getCollection("gallery", ({ data }) => !data.draft)).sort(
       </div>
     )
   }
-</Base>
+</Doc>

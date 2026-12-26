@@ -250,6 +250,124 @@ p {
   margin: 0;
 }
 
+.hero-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.hero-updated {
+  color: var(--muted);
+  opacity: 0.75;
+}
+
+/* ---------- 主推项目 ---------- */
+.showcase {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--card);
+  color: var(--fg);
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.showcase:hover {
+  text-decoration: none;
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.showcase-media {
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(140deg, var(--accent-soft), var(--bg));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.showcase-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.showcase-fallback {
+  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "SimSun",
+    serif;
+  font-size: 96px;
+  line-height: 1;
+  color: var(--accent);
+  opacity: 0.28;
+  letter-spacing: 0;
+}
+
+.showcase-body {
+  padding: 34px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.showcase-kicker {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  margin-bottom: 14px;
+}
+
+.showcase-body h3 {
+  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "SimSun",
+    serif;
+  font-size: 26px;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  margin: 0 0 14px;
+}
+
+.showcase-body p {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--muted);
+  margin: 0 0 22px;
+}
+
+.showcase-cta {
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@media (max-width: 700px) {
+  .showcase {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .showcase-media {
+    aspect-ratio: 16 / 9;
+  }
+  .showcase-body {
+    padding: 22px 22px 24px;
+  }
+  .showcase-body h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+  .showcase-body p {
+    margin-bottom: 16px;
+  }
+  .showcase-fallback {
+    font-size: 64px;
+  }
+}
+
 /* ---------- section ---------- */
 .section {
   padding: 44px 0 0;
@@ -602,6 +720,14 @@ article h1 {
   margin: 18px 0 8px;
 }
 
+.demo-frame.demo-tall {
+  aspect-ratio: 9 / 16;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+  display: block;
+}
+
 /* ---------- footer ---------- */
 .site-footer {
   border-top: 1px solid var(--line);
@@ -806,7 +932,156 @@ article h1 {
   }
 }
 
-/* ---------- 空状态 ---------- */
+/* ---------- 文档布局（左目录 + 右正文） ---------- */
+.doc {
+  display: grid;
+  grid-template-columns: 226px minmax(0, 1fr);
+  gap: 0;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 34px 24px 90px;
+  align-items: start;
+}
+
+.doc-wide {
+  max-width: 1200px;
+}
+
+.doc-aside {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+  padding-right: 30px;
+  scrollbar-width: thin;
+}
+
+.doc-nav {
+  padding-left: 2px;
+}
+
+.doc-group + .doc-group {
+  margin-top: 22px;
+}
+
+.doc-group-title {
+  display: block;
+  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "SimSun",
+    serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--fg);
+  margin-bottom: 6px;
+}
+
+.doc-group-title:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.doc-group-title.active {
+  color: var(--accent);
+}
+
+.doc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.doc-list li a {
+  display: block;
+  padding: 5px 0 5px 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+  transition: color 0.15s;
+}
+
+.doc-list li a:hover {
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.doc-list li a.active {
+  color: var(--accent);
+}
+
+.doc-main {
+  min-width: 0;
+  min-height: 68vh;
+  border-left: 1px solid var(--line);
+  padding-left: 52px;
+}
+
+.top-home {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.top-home:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+@media (max-width: 860px) {
+  .doc {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 22px 22px 70px;
+  }
+  .doc-wide {
+    max-width: 100%;
+  }
+  .doc-aside {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    padding: 0 0 16px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  .doc-main {
+    border-left: none;
+    padding-left: 0;
+  }
+  .doc-nav {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    border-left: none;
+    padding-left: 0;
+    padding-bottom: 2px;
+  }
+  .doc-group + .doc-group {
+    margin-top: 0;
+  }
+  .doc-group {
+    flex: 0 0 auto;
+  }
+  .doc-group-title {
+    margin: 0;
+    font-size: 13px;
+    padding: 4px 11px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    white-space: nowrap;
+    font-family: inherit;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .doc-group-title.active {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .doc-list {
+    display: none;
+  }
+}
+
 .empty {
   border: 1px dashed var(--line);
   border-radius: var(--radius);
@@ -903,4 +1178,49 @@ article h1 {
 .about-link a:hover {
   color: var(--accent);
   text-decoration: none;
+}
+
+/* ---------- 窄屏导航兜底 ---------- */
+@media (max-width: 480px) {
+  .site-header .inner {
+    gap: 8px;
+    height: 52px;
+  }
+  .brand {
+    font-size: 13.5px;
+    letter-spacing: 0.04em;
+  }
+  .site-nav {
+    gap: 9px;
+    font-size: 12.5px;
+  }
+  .hero-foot {
+    flex-direction: column;
+    gap: 6px;
+  }
+}
+
+/* ---------- 关于页 ---------- */
+.about-label {
+  font-size: 11.5px;
+  font-weight: 400;
+  letter-spacing: 0.34em;
+  color: var(--muted);
+  margin: 0 0 10px;
+}
+
+.about-one {
+  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "SimSun",
+    serif;
+  font-size: clamp(30px, 5.4vw, 42px);
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  margin: 0;
+  font-weight: 700;
+}
+
+@media (max-width: 480px) {
+  .about-lead {
+    font-size: 18.5px;
+  }
 }

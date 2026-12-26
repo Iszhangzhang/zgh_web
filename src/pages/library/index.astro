@@ -1,5 +1,5 @@
 ---
-import Base from "../../layouts/Base.astro";
+import Doc from "../../layouts/Doc.astro";
 import { getCollection } from "astro:content";
 
 const fmt = (d: Date) =>
@@ -12,10 +12,10 @@ const items = (await getCollection("library", ({ data }) => !data.draft)).sort(
 );
 ---
 
-<Base title="书库 · 三分热度" description="收集的资料索引">
-  <h1>书库</h1>
+<Doc title="知识库 · 三分热度" description="收集的资料和自己的摘录">
+  <h1>知识库</h1>
   <p class="lead">
-    这里打算放收集的资料。原始文件有版权风险，暂时只留索引，不公开内容。
+    收集来的资料，加上我自己的摘录和判断。只留摘要与出处，不搬运原文。
   </p>
 
   {
@@ -23,21 +23,24 @@ const items = (await getCollection("library", ({ data }) => !data.draft)).sort(
       <div class="empty">
         <p>还空着。</p>
         <p class="small">
-          打算放整理过的资料：自己的笔记、公版内容、有明确授权的东西。
-          原始文件不公开。
+          资料大多来自 GitHub 上零散的 md 和 txt，版权说不清，所以不公开原文。
+          以后往里放的是：我整理的索引、摘出来的要点、以及值得回看的那几段。
         </p>
       </div>
     ) : (
-      items.map((n) => (
-        <a class="item" href={`/library/${n.id}/`}>
-          <div class="item-title">{n.data.title}</div>
-          {n.data.summary && <div class="item-desc">{n.data.summary}</div>}
-          <div class="item-meta">
-            {fmt(n.data.date)}
-            {n.data.author && <> · {n.data.author}</>}
-          </div>
-        </a>
-      ))
+      <div class="timeline">
+        {items.map((n) => (
+          <a class="timeline-item" href={`/library/${n.id}/`}>
+            <span class="timeline-date">{fmt(n.data.date)}</span>
+            <div class="timeline-body">
+              <div class="timeline-title">{n.data.title}</div>
+              {n.data.summary && (
+                <div class="timeline-desc">{n.data.summary}</div>
+              )}
+            </div>
+          </a>
+        ))}
+      </div>
     )
   }
-</Base>
+</Doc>

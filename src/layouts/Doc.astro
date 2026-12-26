@@ -1,0 +1,97 @@
+---
+import "../styles/global.css";
+import { getCollection } from "astro:content";
+
+interface Props {
+  title?: string;
+  description?: string;
+  wide?: boolean;
+}
+
+const {
+  title = "三分热度",
+  description = "一个存东西的地方：项目、文档、知识库、图和随手记",
+  wide = false,
+} = Astro.props;
+
+const load = async (name: any) =>
+  (await getCollection(name, ({ data }: any) => !data.draft)).sort(
+    (a: any, b: any) => b.data.date.valueOf() - a.data.date.valueOf(),
+  );
+
+const groups = [
+  { label: "项目", href: "/projects/", items: await load("projects") },
+  { label: "知识库", href: "/library/", items: await load("library") },
+  { label: "图库", href: "/gallery/", items: await load("gallery") },
+  { label: "手账", href: "/journal/", items: await load("journal") },
+];
+
+const path = Astro.url.pathname;
+const isGroupActive = (href: string) => path.startsWith(href);
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap-wide inner">
+        <a class="brand" href="/">三分热度</a>
+        <a class="top-home" href="/">← 首页</a>
+      </div>
+    </header>
+
+    <div class={`doc ${wide ? "doc-wide" : ""}`}>
+      <aside class="doc-aside">
+        <nav class="doc-nav">
+          {
+            groups.map((g) => (
+              <div class="doc-group">
+                <a
+                  class={`doc-group-title ${isGroupActive(g.href) ? "active" : ""}`}
+                  href={g.href}
+                >
+                  {g.label}
+                </a>
+                {g.items.length > 0 && (
+                  <ul class="doc-list">
+                    {g.items.slice(0, 10).map((i: any) => {
+                      const href = `${g.href}${i.id}/`;
+                      return (
+                        <li>
+                          <a class={path === href ? "active" : ""} href={href}>
+                            {i.data.title}
+                          </a>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </div>
+            ))
+          }
+        </nav>
+      </aside>
+
+      <main class="doc-main">
+        <slot />
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <div class="wrap-wide inner">
+        <span>© {new Date().getFullYear()} 三分热度</span>
+        <a href="https://github.com/Iszhangzhang" target="_blank" rel="noopener"
+          >GitHub</a
+        >
+      </div>
+    </footer>
+  </body>
+</html>

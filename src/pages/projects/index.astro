@@ -1,5 +1,5 @@
 ---
-import Base from "../../layouts/Base.astro";
+import Doc from "../../layouts/Doc.astro";
 import { getCollection } from "astro:content";
 
 const projects = (await getCollection("projects", ({ data }) => !data.draft)).sort(
@@ -7,7 +7,7 @@ const projects = (await getCollection("projects", ({ data }) => !data.draft)).so
 );
 ---
 
-<Base title="项目 · 三分热度" description="做过的游戏、工具和小应用" wide>
+<Doc title="项目 · 三分热度" description="做过的游戏、工具和小应用" wide>
   <h1>项目</h1>
   <p class="lead">做出来的东西。能跑的都放出来，带 demo 的直接玩。</p>
 
@@ -42,4 +42,4 @@ const projects = (await getCollection("projects", ({ data }) => !data.draft)).so
       </div>
     )
   }
-</Base>
+</Doc>

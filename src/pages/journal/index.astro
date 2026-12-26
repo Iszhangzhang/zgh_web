@@ -1,5 +1,5 @@
 ---
-import Base from "../../layouts/Base.astro";
+import Doc from "../../layouts/Doc.astro";
 import { getCollection } from "astro:content";
 
 const fmt = (d: Date) =>
@@ -12,7 +12,7 @@ const items = (await getCollection("journal", ({ data }) => !data.draft)).sort(
 );
 ---
 
-<Base title="手账 · 三分热度" description="随手记下来的想法">
+<Doc title="手账 · 三分热度" description="随手记下来的想法">
   <h1>手账</h1>
   <p class="lead">不追求完整，想到就写一句。</p>
 
@@ -35,4 +35,4 @@ const items = (await getCollection("journal", ({ data }) => !data.draft)).sort(
       </div>
     )
   }
-</Base>
+</Doc>

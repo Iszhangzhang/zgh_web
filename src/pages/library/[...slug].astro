@@ -1,5 +1,5 @@
 ---
-import Base from "../../layouts/Base.astro";
+import Doc from "../../layouts/Doc.astro";
 import { getCollection, render } from "astro:content";
 import type { CollectionEntry } from "astro:content";
 
@@ -24,11 +24,11 @@ const fmt = (d: Date) =>
   ).padStart(2, "0")}`;
 ---
 
-<Base
+<Doc
   title={`${entry.data.title} · 三分热度`}
   description={entry.data.summary ?? undefined}
 >
-  <a class="back" href="/library/">← 返回书库</a>
+  <a class="back" href="/library/">← 返回知识库</a>
 
   <article>
     <h1>{entry.data.title}</h1>
@@ -39,10 +39,10 @@ const fmt = (d: Date) =>
     </div>
 
     {
-      entry.data.link && (
+      entry.data.source && (
         <p class="small" style="margin-bottom:22px">
-          原始出处：<a href={entry.data.link} target="_blank" rel="noopener">
-            {entry.data.link}
+          出处：<a href={entry.data.source} target="_blank" rel="noopener">
+            {entry.data.source}
           </a>
         </p>
       )
@@ -52,4 +52,4 @@ const fmt = (d: Date) =>
       <Content />
     </div>
   </article>
-</Base>
+</Doc>
