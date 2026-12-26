@@ -1,43 +1,53 @@
-# Astro Starter Kit: Minimal
+# zgh_web
 
-```sh
-npm create astro@latest -- --template minimal
+个人网站：首页 / 项目 / 随笔。Astro 5 静态站，部署目标 Cloudflare Pages。
+
+## 本地跑起来
+
+```powershell
+npm install
+npm run dev      # http://localhost:4321
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## 加内容（只改 md 文件，不用碰代码）
 
-## 🚀 Project Structure
+- 项目：`src/content/projects/你的项目名.md`
+- 随笔：`src/content/notes/你的随笔名.md`
 
-Inside of your Astro project, you'll see the following folders and files:
+文件名就是网址。frontmatter 可填字段见 `src/content.config.ts`：
+
+| 字段 | 项目 | 随笔 | 说明 |
+| --- | :-: | :-: | --- |
+| `title` | 必填 | 必填 | 标题 |
+| `date` | 必填 | 必填 | 日期，如 2026-12-26 |
+| `summary` | 必填 | - | 卡片上一句话描述 |
+| `cover` | 可选 | - | 封面图路径，如 `/images/xx.png` |
+| `demo` | 可选 | - | 游戏 demo 地址，填了详情页就出现 iframe |
+| `tags` | 可选 | 可选 | 标签数组 |
+| `draft` | 可选 | 可选 | 设 true 就不发布 |
+
+图片放 `public/images/`，引用时写 `/images/文件名.png`。
+
+## 构建
+
+```powershell
+npm run build    # 输出到 dist/
+```
+
+## 目录
 
 ```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+src/
+├── content.config.ts   # 内容字段定义
+├── content/
+│   ├── projects/       # 项目 md
+│   └── notes/          # 随笔 md
+├── layouts/Base.astro  # 全站外壳：导航 + 页脚
+├── pages/              # 路由
+│   ├── index.astro
+│   ├── projects/
+│   └── notes/
+└── styles/global.css   # 全站样式（支持深色模式）
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+改站名、邮箱、自我介绍：`src/layouts/Base.astro` 和 `src/pages/index.astro`。
