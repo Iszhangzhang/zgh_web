@@ -1,0 +1,60 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getCollection, render } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+
+export async function getStaticPaths() {
+  const projects = await getCollection("projects", ({ data }) => !data.draft);
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+
+const fmt = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(
+    d.getDate(),
+  ).padStart(2, "0")}`;
+---
+
+<Base title={`${project.data.title} · zgh_web`} description={project.data.summary}>
+  <a class="back" href="/projects/">← 返回项目</a>
+
+  <article>
+    <h1>{project.data.title}</h1>
+    <div class="article-meta">
+      {fmt(project.data.date)}
+      {project.data.tags.length > 0 && <> · {project.data.tags.join(" / ")}</>}
+    </div>
+
+    {
+      project.data.demo && (
+        <>
+          <iframe
+            class="demo-frame"
+            src={project.data.demo}
+            title={`${project.data.title} demo`}
+            loading="lazy"
+            allowfullscreen
+          />
+          <p class="muted small">
+            加载不出来？<a href={project.data.demo} target="_blank" rel="noopener">
+              在新窗口打开 demo
+            </a>
+          </p>
+        </>
+      )
+    }
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</Base>

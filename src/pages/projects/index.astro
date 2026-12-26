@@ -1,0 +1,45 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getCollection } from "astro:content";
+
+const projects = (await getCollection("projects", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+
+<Base title="项目 · zgh_web" description="做过的项目和游戏 demo" wide>
+  <h1>项目</h1>
+  <p class="lead">游戏、练习和半成品，能跑的都会放出来。</p>
+
+  {
+    projects.length === 0 ? (
+      <p class="muted small">还没有项目。</p>
+    ) : (
+      <div class="grid">
+        {projects.map((p) => (
+          <a class="card" href={`/projects/${p.id}/`}>
+            {p.data.cover && (
+              <img
+                class="card-cover"
+                src={p.data.cover}
+                alt={p.data.title}
+                loading="lazy"
+              />
+            )}
+            <div class="card-body">
+              <div class="card-title">{p.data.title}</div>
+              <div class="card-desc">{p.data.summary}</div>
+              {p.data.tags.length > 0 && (
+                <div class="tags">
+                  {p.data.tags.map((t) => (
+                    <span class="tag">{t}</span>
+                  ))}
+                </div>
+              )}
+            </div>
+          </a>
+        ))}
+      </div>
+    )
+  }
+</Base>

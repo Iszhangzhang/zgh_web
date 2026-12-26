@@ -1,0 +1,31 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getCollection } from "astro:content";
+
+const fmt = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(
+    d.getDate(),
+  ).padStart(2, "0")}`;
+
+const notes = (await getCollection("notes", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+
+<Base title="随笔 · zgh_web" description="随手记下来的想法和进度">
+  <h1>随笔</h1>
+  <p class="lead">不追求完整，想到就写一句。</p>
+
+  {
+    notes.length === 0 ? (
+      <p class="muted small">还没有随笔。</p>
+    ) : (
+      notes.map((n) => (
+        <a class="item" href={`/notes/${n.id}/`}>
+          <div class="item-title">{n.data.title}</div>
+          <div class="item-meta">{fmt(n.data.date)}</div>
+        </a>
+      ))
+    )
+  }
+</Base>

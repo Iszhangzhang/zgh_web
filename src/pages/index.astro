@@ -1,0 +1,72 @@
+---
+import Base from "../layouts/Base.astro";
+import { getCollection } from "astro:content";
+
+const fmt = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(
+    d.getDate(),
+  ).padStart(2, "0")}`;
+
+const projects = (await getCollection("projects", ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+
+const notes = (await getCollection("notes", ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 5);
+---
+
+<Base title="zgh_web · 首页">
+  <h1>你好，我是 zgh</h1>
+  <p class="lead">
+    前端出身，正在学 AI 与全栈。这里放我做的东西，以及一些随手记下来的想法。
+  </p>
+
+  <h2>最近在做的</h2>
+  {
+    projects.length === 0 ? (
+      <p class="muted small">
+        还没有项目，去 src/content/projects 里加一个 .md 文件就有了。
+      </p>
+    ) : (
+      <div class="grid">
+        {projects.map((p) => (
+          <a class="card" href={`/projects/${p.id}/`}>
+            {p.data.cover && (
+              <img
+                class="card-cover"
+                src={p.data.cover}
+                alt={p.data.title}
+                loading="lazy"
+              />
+            )}
+            <div class="card-body">
+              <div class="card-title">{p.data.title}</div>
+              <div class="card-desc">{p.data.summary}</div>
+            </div>
+          </a>
+        ))}
+      </div>
+    )
+  }
+
+  <h2>最近的随笔</h2>
+  {
+    notes.length === 0 ? (
+      <p class="muted small">
+        还没有随笔，去 src/content/notes 里加一个 .md 文件就有了。
+      </p>
+    ) : (
+      notes.map((n) => (
+        <a class="item" href={`/notes/${n.id}/`}>
+          <div class="item-title">{n.data.title}</div>
+          <div class="item-meta">{fmt(n.data.date)}</div>
+        </a>
+      ))
+    )
+  }
+
+  <p class="small" style="margin-top:36px">
+    <a href="/projects/">全部项目 →</a>　<a href="/notes/">全部随笔 →</a>
+  </p>
+</Base>
