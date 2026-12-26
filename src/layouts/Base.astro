@@ -9,19 +9,20 @@ interface Props {
 
 const {
   title = "三分热度",
-  description = "个人网站：项目、游戏 demo 与随笔",
+  description = "一个存东西的地方：游戏、文档、图片和随手记",
   wide = false,
 } = Astro.props;
 
 const nav = [
-  { href: "/", label: "首页" },
+  { href: "/tech/", label: "文档" },
   { href: "/projects/", label: "项目" },
-  { href: "/notes/", label: "随笔" },
+  { href: "/library/", label: "书库" },
+  { href: "/gallery/", label: "图库" },
+  { href: "/journal/", label: "手账" },
 ];
 
 const path = Astro.url.pathname;
-const isActive = (href: string) =>
-  href === "/" ? path === "/" : path.startsWith(href);
+const isActive = (href: string) => path.startsWith(href);
 
 const wrapClass = wide ? "wrap-wide" : "wrap";
 ---
@@ -61,7 +62,9 @@ const wrapClass = wide ? "wrap-wide" : "wrap";
     <footer class="site-footer">
       <div class={`${wrapClass} inner`}>
         <span>© {new Date().getFullYear()} 三分热度</span>
-        <a href="mailto:you@example.com">you@example.com</a>
+        <a href="https://github.com/Iszhangzhang" target="_blank" rel="noopener"
+          >GitHub</a
+        >
       </div>
     </footer>
   </body>

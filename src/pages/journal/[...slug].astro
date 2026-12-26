@@ -1,0 +1,41 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getCollection, render } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+
+export async function getStaticPaths() {
+  const items = await getCollection("journal", ({ data }) => !data.draft);
+  return items.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<"journal">;
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+const fmt = (d: Date) =>
+  `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(
+    d.getDate(),
+  ).padStart(2, "0")}`;
+---
+
+<Base title={`${entry.data.title} · 三分热度`}>
+  <a class="back" href="/journal/">← 返回手账</a>
+
+  <article>
+    <h1>{entry.data.title}</h1>
+    <div class="article-meta">
+      {fmt(entry.data.date)}
+      {entry.data.tags.length > 0 && <> · {entry.data.tags.join(" / ")}</>}
+    </div>
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</Base>

@@ -1,0 +1,55 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getCollection, render } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+
+export async function getStaticPaths() {
+  const items = await getCollection("library", ({ data }) => !data.draft);
+  return items.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<"library">;
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+const fmt = (d: Date) =>
+  `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(
+    d.getDate(),
+  ).padStart(2, "0")}`;
+---
+
+<Base
+  title={`${entry.data.title} · 三分热度`}
+  description={entry.data.summary ?? undefined}
+>
+  <a class="back" href="/library/">← 返回书库</a>
+
+  <article>
+    <h1>{entry.data.title}</h1>
+    <div class="article-meta">
+      {fmt(entry.data.date)}
+      {entry.data.author && <> · {entry.data.author}</>}
+      {entry.data.tags.length > 0 && <> · {entry.data.tags.join(" / ")}</>}
+    </div>
+
+    {
+      entry.data.link && (
+        <p class="small" style="margin-bottom:22px">
+          原始出处：<a href={entry.data.link} target="_blank" rel="noopener">
+            {entry.data.link}
+          </a>
+        </p>
+      )
+    }
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</Base>

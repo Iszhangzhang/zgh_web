@@ -1,0 +1,41 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getCollection } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+
+export async function getStaticPaths() {
+  const items = await getCollection("gallery", ({ data }) => !data.draft);
+  return items.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<"gallery">;
+}
+
+const { entry } = Astro.props;
+
+const fmt = (d: Date) =>
+  `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(
+    d.getDate(),
+  ).padStart(2, "0")}`;
+---
+
+<Base title={`${entry.data.title} · 三分热度`} wide>
+  <a class="back" href="/gallery/">← 返回图库</a>
+
+  <h1>{entry.data.title}</h1>
+  <div class="article-meta">{fmt(entry.data.date)}</div>
+
+  <div class="gallery-grid">
+    {
+      entry.data.images.map((src) => (
+        <a class="gallery-item" href={src} target="_blank" rel="noopener">
+          <img src={src} alt={entry.data.title} loading="lazy" />
+        </a>
+      ))
+    }
+  </div>
+</Base>

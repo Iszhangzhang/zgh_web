@@ -2,110 +2,124 @@
 import Base from "../layouts/Base.astro";
 import { getCollection } from "astro:content";
 
-const fmt = (d: Date) =>
-  `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(
-    d.getDate(),
-  ).padStart(2, "0")}`;
+const byDate = (a: any, b: any) =>
+  b.data.date.valueOf() - a.data.date.valueOf();
 
-const projects = (await getCollection("projects", ({ data }) => !data.draft))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const pub = async (name: "tech" | "projects" | "library" | "gallery" | "journal") =>
+  (await getCollection(name, ({ data }) => !data.draft)).sort(byDate);
 
-const notes = (await getCollection("notes", ({ data }) => !data.draft))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, 6);
+const tech = await pub("tech");
+const projects = await pub("projects");
+const library = await pub("library");
+const gallery = await pub("gallery");
+const journal = await pub("journal");
 
-const featured = projects[0];
-const rest = projects.slice(1, 4);
+const thisYear = new Date().getFullYear();
+const fmt = (d: Date) => {
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  const dd = String(d.getDate()).padStart(2, "0");
+  return d.getFullYear() === thisYear
+    ? `${mm}.${dd}`
+    : `${d.getFullYear()}.${mm}.${dd}`;
+};
+
+const rows = (items: any[], base: string, limit = 4) =>
+  items.slice(0, limit).map((i) => ({
+    date: fmt(i.data.date),
+    title: i.data.title,
+    href: `${base}${i.id}/`,
+    kind: i.data.tags?.[0] ?? "",
+  }));
+
+const sections = [
+  {
+    label: "技术文档",
+    href: "/tech/",
+    count: tech.length,
+    unit: "篇",
+    empty: "还没有",
+    html: rows(tech, "/tech/"),
+  },
+  {
+    label: "项目",
+    href: "/projects/",
+    count: projects.length,
+    unit: "个",
+    empty: "还没有",
+    html: rows(projects, "/projects/"),
+  },
+  {
+    label: "书库",
+    href: "/library/",
+    count: library.length,
+    unit: "条",
+    empty: "留空 —— 资料有版权顾虑",
+    html: rows(library, "/library/"),
+  },
+  {
+    label: "图库",
+    href: "/gallery/",
+    count: gallery.length,
+    unit: "组",
+    empty: "还没有",
+    html: rows(gallery, "/gallery/"),
+  },
+  {
+    label: "手账",
+    href: "/journal/",
+    count: journal.length,
+    unit: "篇",
+    empty: "还没有",
+    html: rows(journal, "/journal/"),
+  },
+];
 ---
 
 <Base title="三分热度">
   <section class="hero">
-    <div class="dots"><span></span><span></span><span></span></div>
+    <div class="eyebrow">
+      <span class="dots"><span></span><span></span><span></span></span>
+      <span class="eyebrow-text">SANFEN REDU — 个人存档</span>
+    </div>
     <h1>三分热度</h1>
-    <p class="tagline">
-      做的东西大多是三分钟热度的事。<br />
-      好在东西留下来了。
-    </p>
-    <p class="hero-meta">Unity 独立游戏 · 前端 · 正在学 AI</p>
+    <p class="tagline">做过的、想通的、读到的、拍下的。</p>
+    <p class="hero-meta">Unity 独立游戏／前端／agent</p>
   </section>
 
   {
-    featured ? (
+    sections.map((s, i) => (
       <section class="section">
         <div class="section-head">
-          <h2>正在做</h2>
-          <a class="more" href="/projects/">
-            全部项目 →
+          <div class="sec-title">
+            <span class="sec-index">{String(i + 1).padStart(2, "0")}</span>
+            <h2>{s.label}</h2>
+          </div>
+          <a class="more" href={s.href}>
+            {s.count} {s.unit} →
           </a>
         </div>
 
-        <a class="featured" href={`/projects/${featured.id}/`}>
-          <div class="featured-media">
-            {featured.data.cover ? (
-              <img src={featured.data.cover} alt={featured.data.title} loading="lazy" />
-            ) : (
-              <span class="placeholder">{featured.data.title.slice(0, 1)}</span>
-            )}
+        {s.html.length === 0 ? (
+          <p class="empty-line">{s.empty}</p>
+        ) : (
+          <div class="updates">
+            {s.html.map((r) => (
+              <a class="update-item" href={r.href}>
+                <span class="update-date">{r.date}</span>
+                <span class="update-title">{r.title}</span>
+                <span class="update-kind">{r.kind}</span>
+              </a>
+            ))}
           </div>
-          <div class="featured-body">
-            <div class="kicker">Latest</div>
-            <h3>{featured.data.title}</h3>
-            <p>{featured.data.summary}</p>
-          </div>
-        </a>
+        )}
       </section>
-    ) : null
+    ))
   }
 
-  {
-    rest.length > 0 && (
-      <section class="section">
-        <div class="section-head">
-          <h2>还有</h2>
-          <a class="more" href="/projects/">
-            全部 →
-          </a>
-        </div>
-        <div class="grid">
-          {rest.map((p) => (
-            <a class="card" href={`/projects/${p.id}/`}>
-              {p.data.cover && (
-                <img class="card-cover" src={p.data.cover} alt={p.data.title} loading="lazy" />
-              )}
-              <div class="card-body">
-                <div class="card-title">{p.data.title}</div>
-                <div class="card-desc">{p.data.summary}</div>
-              </div>
-            </a>
-          ))}
-        </div>
-      </section>
-    )
-  }
-
-  <section class="section">
-    <div class="section-head">
-      <h2>随笔</h2>
-      <a class="more" href="/notes/">
-        全部随笔 →
-      </a>
-    </div>
-
-    {
-      notes.length === 0 ? (
-        <p class="muted small">
-          还没有随笔。在 src/content/notes/ 里加一个 md 文件，这里就会长出来。
-        </p>
-      ) : (
-        <div class="timeline">
-          {notes.map((n) => (
-            <a class="timeline-item" href={`/notes/${n.id}/`}>
-              <span class="timeline-date">{fmt(n.data.date)}</span>
-              <span class="timeline-title">{n.data.title}</span>
-            </a>
-          ))}
-        </div>
-      )
-    }
+  <section class="section section-end">
+    <a class="end-link" href="/about/">
+      <span>关于我，我能做什么</span>
+      <span class="arrow">→</span>
+    </a>
   </section>
 </Base>
