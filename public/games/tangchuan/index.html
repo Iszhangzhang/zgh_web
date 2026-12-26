@@ -200,11 +200,24 @@ const icon=(i)=>`<svg viewBox="0 0 100 100" role="img" aria-label="${names[i]}">
 $('.logo').insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 402 114"><g transform="rotate(-28 53 55)" stroke="#672821"><path d="M50 4v108" stroke-width="12" stroke-linecap="round"/><path d="M50 4v108" stroke="#ffcb62" stroke-width="6" stroke-linecap="round"/>${[75,48,21].map(y=>`<circle cx="50" cy="${y}" r="18" fill="url(#g0)" stroke-width="4.5"/><path d="M40 ${y-3}q0-5 7-7" stroke="#fff9d0" stroke-width="5" fill="none" stroke-linecap="round"/>`).join('')}</g><use href="#star" x="366" y="4" width="26" height="34"/><use href="#star" x="4" y="60" width="16" height="23"/></svg>`);
 $('#route').innerHTML=names.map((_,i)=>icon(i)).join('<i></i>');
 function resize(){
- const scale=Math.min((innerWidth-6)/600,(innerHeight-10)/966,1.32);
+ const vv=window.visualViewport;
+ const cw=document.documentElement.clientWidth||innerWidth, ch=document.documentElement.clientHeight||innerHeight;
+ // 部分手机 WebView 不认 viewport meta，会把布局视口报成 980 之类的大值；用物理屏幕宽高兜一层
+ const portrait=innerHeight>=innerWidth;
+ const ss=[screen.width||1e5,screen.height||1e5];
+ const sw=portrait?Math.min(ss[0],ss[1]):Math.max(ss[0],ss[1]);
+ const sh=portrait?Math.max(ss[0],ss[1]):Math.min(ss[0],ss[1]);
+ const vw=Math.min(innerWidth||cw,cw,vv?vv.width:Infinity,sw);
+ const vh=Math.min(innerHeight||ch,ch,vv?vv.height:Infinity,sh);
+ const scale=Math.min((vw-6)/600,(vh-10)/966,1.32);
  const style=$('#game').style;
- style.transform='scale('+scale+')';style.top=(innerHeight-966*scale)/2+'px';style.left=(innerWidth-600*scale)/2+'px';
+ style.transform='scale('+scale+')';
+ style.top=Math.max(0,(vh-966*scale)/2)+'px';
+ style.left=Math.max(0,(vw-600*scale)/2)+'px';
 }
-addEventListener('resize',resize);resize();
+['resize','orientationchange','pageshow'].forEach(e=>addEventListener(e,()=>{resize();setTimeout(resize,120);setTimeout(resize,420)}));
+if(window.visualViewport)visualViewport.addEventListener('resize',resize);
+resize();setTimeout(resize,120);setTimeout(resize,420);
 
 // Pure move resolution. Each stack is stored bottom first.
 const CAP=6, LAST=names.length-1, START=[[],[],[],[],[]];
