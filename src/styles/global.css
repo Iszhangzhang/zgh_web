@@ -748,6 +748,63 @@ article h1 {
   display: block;
 }
 
+/* 试玩区顶栏：左标签，右全屏按钮 */
+.demo-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 26px 0 -6px;
+}
+
+/* 竖屏 demo 时，顶栏跟着 400px 的框一起居中，按钮就贴在画面右上角 */
+.demo-head:has(+ .demo-frame.demo-tall) {
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.demo-head-label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.demo-full {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+
+.demo-full:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* iframe 全屏时铺满，让游戏按整屏重新缩放 */
+.demo-frame:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  aspect-ratio: auto;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.demo-frame::backdrop {
+  background: #000;
+}
+
 /* ---------- footer ---------- */
 .site-footer {
   border-top: 1px solid var(--line);

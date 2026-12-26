@@ -44,7 +44,14 @@ const fmt = (d: Date) =>
     {
       project.data.demo && (
         <>
+          <div class="demo-head">
+            <span class="demo-head-label">试玩</span>
+            <button class="demo-full" data-demo-full="demo-frame" type="button">
+              全屏玩 ⤢
+            </button>
+          </div>
           <iframe
+            id="demo-frame"
             class:list={[
               "demo-frame",
               project.data.demoShape === "tall" && "demo-tall",
@@ -53,6 +60,7 @@ const fmt = (d: Date) =>
             title={`${project.data.title} demo`}
             loading="lazy"
             allowfullscreen
+            allow="fullscreen"
           />
           <p class="muted small">
             加载不出来？<a href={project.data.demo} target="_blank" rel="noopener">
@@ -68,3 +76,31 @@ const fmt = (d: Date) =>
     </div>
   </article>
 </Doc>
+
+<script>
+  const btn = document.querySelector("[data-demo-full]");
+  const frame = document.getElementById("demo-frame") as HTMLIFrameElement | null;
+
+  if (btn && frame) {
+    const sync = () => {
+      btn.textContent = document.fullscreenElement ? "退出全屏 ⤡" : "全屏玩 ⤢";
+    };
+
+    btn.addEventListener("click", () => {
+      if (document.fullscreenElement) {
+        document.exitFullscreen?.();
+        return;
+      }
+      const el = frame as any;
+      const request = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (request) {
+        request.call(el).catch(() => window.open(frame.src, "_blank"));
+      } else {
+        // iOS Safari 这类不支持 iframe 全屏的，直接开新窗口玩
+        window.open(frame.src, "_blank");
+      }
+    });
+
+    document.addEventListener("fullscreenchange", sync);
+  }
+</script>
