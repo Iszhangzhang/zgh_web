@@ -16,7 +16,9 @@ const {
 
 const load = async (name: any) =>
   (await getCollection(name, ({ data }: any) => !data.draft)).sort(
-    (a: any, b: any) => b.data.date.valueOf() - a.data.date.valueOf(),
+    (a: any, b: any) =>
+      b.data.date.valueOf() - a.data.date.valueOf() ||
+      (b.data.no ?? 0) - (a.data.no ?? 0),
   );
 
 const groups = [

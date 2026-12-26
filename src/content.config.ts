@@ -6,6 +6,8 @@ const projects = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/projects" }),
   schema: z.object({
     title: z.string(),
+    // 编号：AI 生成的 demo 按上传顺序连续编号，展示成 No.01 这种形式；不编号的项目留空
+    no: z.number().int().positive().optional(),
     summary: z.string(),
     date: z.coerce.date(),
     cover: z.string().optional(),

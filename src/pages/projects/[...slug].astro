@@ -28,7 +28,14 @@ const fmt = (d: Date) =>
   <a class="back" href="/projects/">← 返回项目</a>
 
   <article>
-    <h1>{project.data.title}</h1>
+    <h1>
+      {project.data.no && (
+        <span class="no-tag no-tag-lg">
+          No.{String(project.data.no).padStart(2, "0")}
+        </span>
+      )}
+      {project.data.title}
+    </h1>
     <div class="article-meta">
       {fmt(project.data.date)}
       {project.data.tags.length > 0 && <> · {project.data.tags.join(" / ")}</>}

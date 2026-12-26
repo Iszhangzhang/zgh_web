@@ -3,7 +3,10 @@ import Base from "../layouts/Base.astro";
 import { getCollection } from "astro:content";
 
 const byDate = (a: any, b: any) =>
-  b.data.date.valueOf() - a.data.date.valueOf();
+  b.data.date.valueOf() - a.data.date.valueOf() ||
+  (b.data.no ?? 0) - (a.data.no ?? 0);
+
+const noTag = (n?: number) => (n ? `No.${String(n).padStart(2, "0")}` : "");
 
 const pub = async (name: "projects" | "library" | "gallery" | "journal") =>
   (await getCollection(name, ({ data }) => !data.draft)).sort(byDate);
@@ -28,6 +31,7 @@ const rows = (items: any[], base: string, limit = 4) =>
     title: i.data.title,
     href: `${base}${i.id}/`,
     kind: i.data.tags?.[0] ?? "",
+    no: noTag(i.data.no),
   }));
 
 const featured = projects[0];
@@ -113,6 +117,9 @@ const latest = [projects[0], library[0], gallery[0], journal[0]]
           </div>
           <div class="showcase-body">
             <div class="showcase-kicker">
+              {featured.data.no && (
+                <span class="no-tag">{noTag(featured.data.no)}</span>
+              )}
               {featured.data.tags.length > 0
                 ? featured.data.tags.join(" · ")
                 : "项目"}
@@ -143,7 +150,10 @@ const latest = [projects[0], library[0], gallery[0], journal[0]]
           {restProjects.map((r) => (
             <a class="update-item" href={r.href}>
               <span class="update-date">{r.date}</span>
-              <span class="update-title">{r.title}</span>
+              <span class="update-title">
+                {r.no && <span class="no-tag">{r.no}</span>}
+                {r.title}
+              </span>
               <span class="update-kind">{r.kind}</span>
             </a>
           ))}
@@ -172,7 +182,10 @@ const latest = [projects[0], library[0], gallery[0], journal[0]]
             {s.html.map((r) => (
               <a class="update-item" href={r.href}>
                 <span class="update-date">{r.date}</span>
-                <span class="update-title">{r.title}</span>
+                <span class="update-title">
+                  {r.no && <span class="no-tag">{r.no}</span>}
+                  {r.title}
+                </span>
                 <span class="update-kind">{r.kind}</span>
               </a>
             ))}

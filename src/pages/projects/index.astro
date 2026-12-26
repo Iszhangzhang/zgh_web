@@ -3,8 +3,12 @@ import Doc from "../../layouts/Doc.astro";
 import { getCollection } from "astro:content";
 
 const projects = (await getCollection("projects", ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+  (a, b) =>
+    (b.data.date.valueOf() - a.data.date.valueOf()) ||
+    ((b.data.no ?? 0) - (a.data.no ?? 0)),
 );
+
+const noTag = (n?: number) => (n ? `No.${String(n).padStart(2, "0")}` : "");
 ---
 
 <Doc title="项目 · 三分热度" description="做过的游戏、工具和小应用" wide>
@@ -27,7 +31,12 @@ const projects = (await getCollection("projects", ({ data }) => !data.draft)).so
               />
             )}
             <div class="card-body">
-              <div class="card-title">{p.data.title}</div>
+              <div class="card-title">
+                {p.data.no && (
+                  <span class="no-tag">{noTag(p.data.no)}</span>
+                )}
+                {p.data.title}
+              </div>
               <div class="card-desc">{p.data.summary}</div>
               {p.data.tags.length > 0 && (
                 <div class="tags">
