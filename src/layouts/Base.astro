@@ -8,7 +8,7 @@ interface Props {
 }
 
 const {
-  title = "zgh_web",
+  title = "三分热度",
   description = "个人网站：项目、游戏 demo 与随笔",
   wide = false,
 } = Astro.props;
@@ -39,7 +39,7 @@ const wrapClass = wide ? "wrap-wide" : "wrap";
   <body>
     <header class="site-header">
       <div class={`${wrapClass} inner`}>
-        <a class="brand" href="/">zgh_web</a>
+        <a class="brand" href="/">三分热度</a>
         <nav class="site-nav">
           {
             nav.map((item) => (
@@ -60,7 +60,7 @@ const wrapClass = wide ? "wrap-wide" : "wrap";
 
     <footer class="site-footer">
       <div class={`${wrapClass} inner`}>
-        <span>© {new Date().getFullYear()} zgh</span>
+        <span>© {new Date().getFullYear()} 三分热度</span>
         <a href="mailto:you@example.com">you@example.com</a>
       </div>
     </footer>

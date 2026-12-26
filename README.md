@@ -1,6 +1,8 @@
-# zgh_web
+# 三分热度
 
-个人网站：首页 / 项目 / 随笔。Astro 5 静态站，部署目标 Cloudflare Pages。
+个人网站：首页 / 项目 / 随笔。Astro 5 静态站，部署在 Cloudflare Workers（静态资源模式）。
+
+线上地址：`https://web.sanfenredu.workers.dev`
 
 ## 本地跑起来
 
@@ -28,11 +30,28 @@ npm run dev      # http://localhost:4321
 
 图片放 `public/images/`，引用时写 `/images/文件名.png`。
 
-## 构建
+## 部署
+
+Cloudflare Workers 已连接 GitHub 仓库，**推送到 main 分支即自动构建部署**：
 
 ```powershell
-npm run build    # 输出到 dist/
+git add .
+git commit -m "说明"
+git push
 ```
+
+也可本地手动部署：
+
+```powershell
+npm run build
+npx wrangler deploy
+```
+
+## 关键约定
+
+- `wrangler.jsonc` 里的 `name` 必须和 Cloudflare 上的项目名一致（当前为 `web`）
+- `assets.directory` 指向 `./dist`，即 Astro 的构建产物
+- 这是纯静态 Worker：只有 `assets`，没有 `main`，不跑任何服务端逻辑
 
 ## 目录
 
