@@ -28,6 +28,8 @@ const library = defineCollection({
     summary: z.string().optional(),
     date: z.coerce.date(),
     source: z.string().optional(),
+    // 站内全文：放在 public 下的独立 HTML，详情页嵌进去读
+    file: z.string().optional(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
   }),

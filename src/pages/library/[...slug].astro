@@ -27,6 +27,7 @@ const fmt = (d: Date) =>
 <Doc
   title={`${entry.data.title} · 三分热度`}
   description={entry.data.summary ?? undefined}
+  wide={!!entry.data.file}
 >
   <a class="back" href="/library/">← 返回知识库</a>
 
@@ -51,5 +52,29 @@ const fmt = (d: Date) =>
     <div class="prose">
       <Content />
     </div>
+
+    {
+      entry.data.file && (
+        <>
+          <div class="demo-head">
+            <span class="demo-head-label">全文</span>
+            <a
+              class="demo-full"
+              href={entry.data.file}
+              target="_blank"
+              rel="noopener"
+            >
+              新窗口打开 ↗
+            </a>
+          </div>
+          <iframe
+            class="read-frame"
+            src={entry.data.file}
+            title={entry.data.title}
+            loading="lazy"
+          />
+        </>
+      )
+    }
   </article>
 </Doc>
